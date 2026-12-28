@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Gelembung chat hijau -->
+    <path
+        android:fillColor="#25D366"
+        android:pathData="M54,22 C38,22 25,34 25,49 C25,57 28.5,64 34,69 L31,84 L46,76.5 C48.5,77.4 51.2,78 54,78 C70,78 83,66 83,50 C83,34 70,22 54,22 Z" />
+    <!-- Jejak kaki putih di dalam gelembung -->
+    <path
+        android:fillColor="#0F0F0F"
+        android:pathData="M50,40 C45,40 41.5,45 41.5,52 C41.5,60 45,67 50,67 C55,67 58.5,60 58.5,52 C58.5,45 55,40 50,40 Z" />
+    <path
+        android:fillColor="#0F0F0F"
+        android:pathData="M63,38 m-3.6,0 a3.6,4.6 0 1,0 7.2,0 a3.6,4.6 0 1,0 -7.2,0" />
+    <path
+        android:fillColor="#0F0F0F"
+        android:pathData="M70,44 m-3,0 a3,3.8 0 1,0 6,0 a3,3.8 0 1,0 -6,0" />
+    <path
+        android:fillColor="#0F0F0F"
+        android:pathData="M74,52 m-2.5,0 a2.5,3.2 0 1,0 5,0 a2.5,3.2 0 1,0 -5,0" />
+</vector>

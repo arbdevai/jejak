@@ -1,0 +1,27 @@
+# STATE Jejak
+
+## Status per bagian
+
+- Bagian 1 (v0.1.0): scaffold Compose modular, Room, notification
+  listener WhatsApp + WhatsApp Business, deteksi placeholder penghapusan,
+  UI sementara 3 tab, log debug tanpa isi pesan, search.
+- Bagian 2 (v0.2.0): belum.
+- Bagian 3 (v0.3.0): belum.
+
+## Terbukti
+
+- Audit APK WA 2.26.49.97: tidak ada provider/intent resmi pesan/story;
+  notifikasi MessagingStyle dan folder publik `.Statuses` adalah
+  permukaan yang layak (laporan audit 2026-12-29).
+
+## Belum terbukti di HP
+
+- Isi extras notifikasi persisnya per skenario (teks, grup, media, mute).
+- Perilaku notifikasi saat pesan dihapus (update placeholder vs hilang).
+- SAF memilih `.Statuses` di Android 14/15/16.
+- File story muncul/hilang kapan saat diterbitkan/dihapus/kedaluwarsa.
+- Seluruh UI dan alur izin di HP nyata.
+
+## Known CI Failure Patterns
+
+- (belum ada)
