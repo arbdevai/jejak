@@ -157,6 +157,10 @@ fun SettingsScreen(vm: JejakViewModel, refreshTick: Int) {
             HorizontalDivider(color = JejakColors.Border)
         }
         item {
+            UpdateSection(vm)
+            HorizontalDivider(color = JejakColors.Border)
+        }
+        item {
             Spacer(Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(

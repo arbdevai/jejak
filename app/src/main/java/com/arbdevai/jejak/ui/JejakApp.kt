@@ -76,8 +76,8 @@ fun JejakApp(vm: JejakViewModel = viewModel()) {
                                 onClick = { tab = t },
                                 modifier = Modifier.weight(1f),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = JejakColors.Accent,
-                                    contentColor = JejakColors.OnAccent
+                                    containerColor = JejakColors.Accent.copy(alpha = 0.2f),
+                                    contentColor = JejakColors.Accent
                                 )
                             ) {
                                 Icon(t.icon, contentDescription = null)
@@ -103,6 +103,7 @@ fun JejakApp(vm: JejakViewModel = viewModel()) {
                 .padding(innerPadding)
                 .padding(top = 16.dp)
         ) {
+            AutoUpdateDialog(vm)
             when (tab) {
                 Tab.PESAN -> MessagesScreen(vm, listenerActive)
                 Tab.STORY -> StoryScreen(vm, resumeTick)

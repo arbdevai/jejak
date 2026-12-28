@@ -8,11 +8,11 @@ import androidx.compose.ui.graphics.Color
 // Gelap premium netral + aksen biru iOS (keputusan user 2026-12-29).
 // Layout final menunggu acc mockup redesain; kartu tetap netral.
 object JejakColors {
-    val Bg = Color(0xFF0F0F0F)
-    val Surface = Color(0xFF1A1A1A)
-    val Border = Color(0xFF2A2A2A)
+    val Bg = Color(0xFF000000)
+    val Surface = Color(0xFF1C1C1E)
+    val Border = Color(0xFF2C2C2E)
     val Text = Color(0xFFF5F5F5)
-    val Muted = Color(0xFFA3A3A3)
+    val Muted = Color(0xFF98989F)
     val Accent = Color(0xFF0A84FF)
     val OnAccent = Color(0xFFFFFFFF)
     val Danger = Color(0xFFFF453A)

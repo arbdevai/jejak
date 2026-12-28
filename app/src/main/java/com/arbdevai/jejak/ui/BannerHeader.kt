@@ -35,8 +35,8 @@ fun BannerHeader(active: Boolean, activeLabel: String) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(132.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .height(148.dp)
+            .clip(RoundedCornerShape(24.dp))
     ) {
         Image(
             painter = painterResource(R.drawable.banner),
@@ -65,7 +65,7 @@ fun BannerHeader(active: Boolean, activeLabel: String) {
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(Color.Black.copy(alpha = 0.35f))
+                    .background(Color(0xFF0A84FF).copy(alpha = 0.25f))
                     .padding(horizontal = 10.dp, vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -99,7 +99,7 @@ fun StatRow(stats: List<Stat>) {
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(18.dp))
                     .background(JejakColors.Surface)
                     .border(1.dp, JejakColors.Border, RoundedCornerShape(16.dp))
                     .padding(horizontal = 14.dp, vertical = 12.dp)
@@ -107,7 +107,8 @@ fun StatRow(stats: List<Stat>) {
                 Text(
                     stat.value,
                     style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.ExtraBold
+                    fontWeight = FontWeight.ExtraBold,
+                    color = JejakColors.Accent
                 )
                 Text(
                     stat.label,

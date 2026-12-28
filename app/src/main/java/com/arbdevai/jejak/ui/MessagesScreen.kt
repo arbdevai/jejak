@@ -1,6 +1,8 @@
 package com.arbdevai.jejak.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import RoundedCornerShape
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
@@ -28,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -104,11 +106,44 @@ fun MessagesScreen(vm: JejakViewModel, listenerActive: Boolean) {
                 }
             )
         } else {
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
-                items(visible, key = { it.id }) { msg ->
-                    MessageRow(msg, onLongPress = { toDelete = msg })
-                    HorizontalDivider(color = JejakColors.Border)
+            val grouped = visible.groupBy { msg ->
+                when {
+                    msg.messageTime >= startOfDay -> "HARI INI"
+                    msg.messageTime >= startOfDay - 24L * 60 * 60 * 1000 -> "KEMARIN"
+                    else -> "LEBIH LAMA"
                 }
+            }
+            LazyColumn(modifier = Modifier.fillMaxSize()) {
+                for ((section, rows) in grouped) {
+                    item(key = "sec-$section") {
+                        Text(
+                            section,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = JejakColors.Muted,
+                            modifier = Modifier.padding(start = 4.dp, top = 14.dp, bottom = 7.dp)
+                        )
+                    }
+                    item(key = "card-$section") {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(
+                                    JejakColors.Surface,
+                                    RoundedCornerShape(22.dp)
+                                )
+                                .padding(horizontal = 14.dp)
+                        ) {
+                            rows.forEachIndexed { index, msg ->
+                                MessageRow(msg, onLongPress = { toDelete = msg })
+                                if (index < rows.lastIndex) {
+                                    HorizontalDivider(color = JejakColors.Border)
+                                }
+                            }
+                        }
+                    }
+                }
+                item { Spacer(Modifier.height(16.dp)) }
             }
         }
     }
@@ -165,18 +200,38 @@ private fun MessageRow(msg: ArchivedMessage, onLongPress: () -> Unit) {
                 overflow = TextOverflow.Ellipsis
             )
             val label = mediaLabel(msg.mediaKind)
-            val meta = buildString {
-                if (msg.deletedAt != null) append("dihapus ${formatTime(msg.deletedAt)}")
-                else append("tersimpan ${formatTime(msg.capturedAt)}")
-                if (msg.isGroup) append(" · ${msg.sender}")
-                if (label.isNotBlank()) append(" · $label")
+            Row(
+                modifier = Modifier.padding(top = 5.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (msg.deletedAt != null) {
+                    Text(
+                        "Dihapus ${formatTime(msg.deletedAt)}",
+                        modifier = Modifier
+                            .background(
+                                JejakColors.Danger.copy(alpha = 0.16f),
+                                RoundedCornerShape(50)
+                            )
+                            .padding(horizontal = 8.dp, vertical = 3.dp),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color(0xFFFF6961),
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Spacer(Modifier.width(6.dp))
+                }
+                Text(
+                    buildString {
+                        append(if (msg.isGroup) "Grup" else "Chat")
+                        if (msg.isGroup) append(" · ${msg.sender}")
+                        if (label.isNotBlank()) append(" · $label")
+                        if (msg.deletedAt == null) {
+                            append(" · tersimpan ${formatTime(msg.capturedAt)}")
+                        }
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = JejakColors.Muted
+                )
             }
-            Text(
-                meta,
-                style = MaterialTheme.typography.labelMedium,
-                color = if (msg.deletedAt != null) JejakColors.Danger else JejakColors.Muted,
-                fontWeight = FontWeight.SemiBold
-            )
         }
     }
 }

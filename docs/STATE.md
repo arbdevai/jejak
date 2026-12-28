@@ -11,7 +11,11 @@
   simpan ke galeri, bagikan. Koreksi desain user: aksen biru iOS
   #0A84FF, bahasa wajar, layar padat (banner + 3 statistik + filter),
   banner aset di header. Layout final menunggu acc mockup redesain.
-- Bagian 3 (v0.3.0): belum.
+- Bagian 3 (v0.3.0): update dalam aplikasi (GitHub Releases, OkHttp
+  streaming .part, verifikasi APK 4 lapis, SemVer numerik, popup
+  senyap harian), ikon biru iOS, UI final dikunci sesuai mockup biru
+  yang di-acc user 2026-12-29 (banner, statistik, filter, daftar
+  berkelompok pill merah, grid story 3 kolom, navbar pil biru).
 
 ## Terbukti
 
@@ -29,4 +33,5 @@
 
 ## Known CI Failure Patterns
 
-- (belum ada)
+- Validator menolak pola runCatching{}.getOrNull() (dianggap Result);
+  pakai try/catch untuk akses DocumentFile.

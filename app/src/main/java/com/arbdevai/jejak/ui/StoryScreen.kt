@@ -148,6 +148,12 @@ fun StoryScreen(vm: JejakViewModel, refreshTick: Int) {
                 modifier = Modifier.padding(top = 10.dp)
             )
         }
+        Text(
+            "Nama pengirim tidak ikut tersimpan di file story.",
+            style = MaterialTheme.typography.bodySmall,
+            color = JejakColors.Muted,
+            modifier = Modifier.padding(top = 10.dp)
+        )
         if (lastResult.isNotBlank()) {
             Text(
                 lastResult,
