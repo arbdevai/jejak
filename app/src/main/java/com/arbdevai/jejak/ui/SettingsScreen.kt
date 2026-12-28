@@ -103,7 +103,7 @@ fun SettingsScreen(vm: JejakViewModel, refreshTick: Int) {
             PermissionRow(
                 icon = Icons.Filled.BatteryChargingFull,
                 title = "Baterai tanpa batas",
-                body = "Supaya penangkapan pesan dan penyalinan story tidak dimatikan sistem.",
+                body = "Supaya pesan dan story tetap tersimpan tidak dimatikan sistem.",
                 active = batteryOk,
                 actionLabel = if (batteryOk) "Ubah" else "Aktifkan",
                 onAction = {

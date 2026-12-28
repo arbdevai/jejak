@@ -5,7 +5,12 @@
 - Bagian 1 (v0.1.0): scaffold Compose modular, Room, notification
   listener WhatsApp + WhatsApp Business, deteksi placeholder penghapusan,
   UI sementara 3 tab, log debug tanpa isi pesan, search.
-- Bagian 2 (v0.2.0): belum.
+- Bagian 2 (v0.2.0): SAF folder .Statuses (persist), pindai berkala
+  WorkManager 15 menit + picu dari notifikasi WA + manual, salin file
+  story, tandai dihapus (<24 jam) / kedaluwarsa, grid 3 kolom, viewer,
+  simpan ke galeri, bagikan. Koreksi desain user: aksen biru iOS
+  #0A84FF, bahasa wajar, layar padat (banner + 3 statistik + filter),
+  banner aset di header. Layout final menunggu acc mockup redesain.
 - Bagian 3 (v0.3.0): belum.
 
 ## Terbukti

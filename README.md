@@ -1,6 +1,6 @@
 # Jejak
 
-Penangkap pesan dan story WhatsApp yang dihapus, **tanpa root**.
+Pesan dan story WhatsApp yang dihapus, **tanpa root**.
 
 Jejak mengarsipkan pesan dari notifikasi WhatsApp dan menyalin file story
 dari folder `.Statuses`, sehingga isinya tetap terbaca setelah pengirim
@@ -22,7 +22,7 @@ akun tambahan.
 Ini bukan anti-delete 100% seperti modul root. Pesan chat yang di-mute,
 pesan saat WhatsApp terbuka tanpa notifikasi, media asli pesan (hanya
 label dari notifikasi), dan story yang dihapus sebelum sempat
-ter-download ke HP bisa tidak tertangkap. Nama pengirim dan caption
+ter-download ke HP bisa tidak tersimpan. Nama pengirim dan caption
 story tidak ada di file story, jadi arsip story urut waktu.
 
 Dasar teknisnya dari audit APK WhatsApp 2.26.49.97: tidak ada jalur

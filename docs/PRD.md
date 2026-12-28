@@ -15,8 +15,10 @@ resmi WhatsApp untuk membaca pesan/story dari aplikasi pihak ketiga.
   (2) SAF folder `.Statuses` + salin berkala, (3) aksesibilitas opsional
   — lapis 3 belum dibangun, menunggu keputusan terpisah user.
 - Semua data lokal (Room + file aplikasi), nol server/analytics.
-- UI gelap premium netral (varian B mockup), token/layout belum final:
-  mockup perbaikan user menyusul, struktur data/fungsi tidak berubah.
+- UI gelap premium netral, aksen biru iOS #007AFF/#0A84FF (bukan hijau
+  WA), merah hanya cap dihapus, kartu netral tanpa tint. Bahasa
+  Indonesia wajar, konten padat (banner + statistik + filter, grid
+  story 3 kolom). Layout final menunggu acc mockup redesain user.
 - Bahasa UI Indonesia lugas, nol emoji, ikon vektor.
 - minSdk 26, targetSdk 36. Update dari dalam aplikasi via GitHub Releases.
 

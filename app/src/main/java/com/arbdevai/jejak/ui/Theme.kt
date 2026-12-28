@@ -5,17 +5,17 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-// Token sementara varian B (gelap premium netral). Belum final:
-// mockup perbaikan dari user akan mengganti token/layout ini.
+// Gelap premium netral + aksen biru iOS (keputusan user 2026-12-29).
+// Layout final menunggu acc mockup redesain; kartu tetap netral.
 object JejakColors {
     val Bg = Color(0xFF0F0F0F)
     val Surface = Color(0xFF1A1A1A)
     val Border = Color(0xFF2A2A2A)
     val Text = Color(0xFFF5F5F5)
     val Muted = Color(0xFFA3A3A3)
-    val Accent = Color(0xFF25D366)
-    val OnAccent = Color(0xFF062B16)
-    val Danger = Color(0xFFFF6B5E)
+    val Accent = Color(0xFF0A84FF)
+    val OnAccent = Color(0xFFFFFFFF)
+    val Danger = Color(0xFFFF453A)
 }
 
 private val scheme = darkColorScheme(

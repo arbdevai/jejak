@@ -10,6 +10,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.arbdevai.jejak.data.ArchivedMessage
 import com.arbdevai.jejak.data.JejakRepository
+import com.arbdevai.jejak.story.StoryScanScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -94,6 +95,8 @@ class WaNotificationListener : NotificationListenerService() {
                     notifyDeletion(parsed.chatTitle, deletionSender)
                 }
             }
+            // Aktivitas WhatsApp sering berbarengan dengan story baru.
+            StoryScanScheduler.enqueueThrottled(this@WaNotificationListener)
         }
     }
 

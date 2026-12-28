@@ -5,7 +5,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /**
- * Satu pesan WhatsApp yang tertangkap dari notifikasi.
+ * Satu pesan WhatsApp yang tersimpan dari notifikasi.
  * Arsip tidak pernah ikut terhapus mengikuti WhatsApp; penghapusan oleh
  * pengirim hanya mengisi [deletedAt].
  */

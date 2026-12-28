@@ -105,7 +105,7 @@ fun JejakApp(vm: JejakViewModel = viewModel()) {
         ) {
             when (tab) {
                 Tab.PESAN -> MessagesScreen(vm, listenerActive)
-                Tab.STORY -> StoryScreen(vm)
+                Tab.STORY -> StoryScreen(vm, resumeTick)
                 Tab.IZIN -> SettingsScreen(vm, resumeTick)
             }
         }

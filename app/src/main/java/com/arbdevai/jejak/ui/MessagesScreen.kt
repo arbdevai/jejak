@@ -29,25 +29,52 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.arbdevai.jejak.data.ArchivedMessage
+import java.util.Calendar
+
+private val FILTERS = listOf("Semua", "Chat", "Grup", "Foto", "Suara")
 
 @Composable
 fun MessagesScreen(vm: JejakViewModel, listenerActive: Boolean) {
     val messages by vm.messages.collectAsStateWithLifecycle()
+    val stories by vm.stories.collectAsStateWithLifecycle()
     val query by vm.query.collectAsStateWithLifecycle()
+    var filter by remember { mutableStateOf("Semua") }
     var toDelete by remember { mutableStateOf<ArchivedMessage?>(null) }
 
-    Column(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-        ScreenHeader("Jejak", "Pesan WhatsApp yang tertangkap sebelum dihapus")
-        Spacer(Modifier.height(12.dp))
-        Row {
-            StatusChip(
-                if (listenerActive) "Notifikasi aktif" else "Notifikasi belum aktif",
-                listenerActive
-            )
+    val startOfDay = remember {
+        Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+    }
+    val deletedToday = messages.count { (it.deletedAt ?: 0) >= startOfDay }
+    val visible = messages.filter { msg ->
+        when (filter) {
+            "Chat" -> !msg.isGroup
+            "Grup" -> msg.isGroup
+            "Foto" -> msg.mediaKind == "photo" || msg.mediaKind == "video"
+            "Suara" -> msg.mediaKind == "voice"
+            else -> true
         }
+    }
+
+    Column(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+        BannerHeader(
+            active = listenerActive,
+            activeLabel = if (listenerActive) "Aktif" else "Belum aktif"
+        )
+        Spacer(Modifier.height(12.dp))
+        StatRow(
+            listOf(
+                Stat(deletedToday.toString(), "dihapus hari ini"),
+                Stat(stories.size.toString(), "story tersimpan"),
+                Stat(messages.size.toString(), "total arsip")
+            )
+        )
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(
             value = query,
@@ -57,21 +84,28 @@ fun MessagesScreen(vm: JejakViewModel, listenerActive: Boolean) {
             leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
             singleLine = true
         )
-        Spacer(Modifier.height(8.dp))
-        if (messages.isEmpty()) {
+        Spacer(Modifier.height(10.dp))
+        FilterChips(FILTERS, filter) { filter = it }
+        Spacer(Modifier.height(6.dp))
+
+        if (visible.isEmpty()) {
             EmptyState(
-                title = if (query.isBlank()) "Belum ada pesan tertangkap" else "Tidak ditemukan",
+                title = when {
+                    query.isNotBlank() || filter != "Semua" -> "Tidak ditemukan"
+                    else -> "Belum ada pesan tersimpan"
+                },
                 body = when {
-                    query.isNotBlank() -> "Tidak ada arsip yang cocok dengan pencarian."
+                    query.isNotBlank() || filter != "Semua" ->
+                        "Tidak ada arsip yang cocok. Coba kata atau filter lain."
                     !listenerActive ->
-                        "Aktifkan akses notifikasi di tab Izin, lalu pesan WhatsApp yang masuk akan diarsipkan di sini."
+                        "Aktifkan akses notifikasi di tab Izin. Sesudah itu, pesan WhatsApp yang masuk tersimpan di sini."
                     else ->
-                        "Pesan WhatsApp yang masuk akan muncul di sini. Chat yang di-mute dan pesan saat WhatsApp terbuka bisa tidak tertangkap."
+                        "Pesan WhatsApp yang masuk akan tersimpan di sini. Chat yang di-mute dan pesan saat WhatsApp terbuka bisa tidak tersimpan."
                 }
             )
         } else {
             LazyColumn(modifier = Modifier.fillMaxSize()) {
-                items(messages, key = { it.id }) { msg ->
+                items(visible, key = { it.id }) { msg ->
                     MessageRow(msg, onLongPress = { toDelete = msg })
                     HorizontalDivider(color = JejakColors.Border)
                 }
@@ -103,7 +137,7 @@ private fun MessageRow(msg: ArchivedMessage, onLongPress: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .combinedClickable(onClick = {}, onLongClick = onLongPress)
-            .padding(vertical = 12.dp),
+            .padding(vertical = 10.dp),
         verticalAlignment = Alignment.Top
     ) {
         AvatarInitial(msg.chatTitle.ifBlank { msg.sender })
@@ -114,7 +148,9 @@ private fun MessageRow(msg: ArchivedMessage, onLongPress: () -> Unit) {
                     msg.chatTitle.ifBlank { msg.sender },
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     formatTime(msg.messageTime),
@@ -122,18 +158,23 @@ private fun MessageRow(msg: ArchivedMessage, onLongPress: () -> Unit) {
                     color = JejakColors.Muted
                 )
             }
-            Text(msg.body, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                msg.body,
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
             val label = mediaLabel(msg.mediaKind)
             val meta = buildString {
-                if (msg.deletedAt != null) append("Dihapus ${formatTime(msg.deletedAt)}")
-                else append("Tertangkap ${formatTime(msg.capturedAt)}")
+                if (msg.deletedAt != null) append("dihapus ${formatTime(msg.deletedAt)}")
+                else append("tersimpan ${formatTime(msg.capturedAt)}")
                 if (msg.isGroup) append(" · ${msg.sender}")
                 if (label.isNotBlank()) append(" · $label")
             }
             Text(
                 meta,
                 style = MaterialTheme.typography.labelMedium,
-                color = if (msg.deletedAt != null) JejakColors.Accent else JejakColors.Muted,
+                color = if (msg.deletedAt != null) JejakColors.Danger else JejakColors.Muted,
                 fontWeight = FontWeight.SemiBold
             )
         }
